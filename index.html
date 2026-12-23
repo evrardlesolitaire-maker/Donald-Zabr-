@@ -435,3 +435,22 @@
         const CACHE = 'fasoconnect-pwa-v1';
         self.addEventListener('install', e => {
           e.waitUntil(caches.open(CACHE).then(c =
+          // FIX - fin du fichier réparée
+      });
+    }
+  } catch(e) {}
+</script>
+
+<script>
+// Lien direct : ?demo=1 entre direct
+if (window.location.search.includes('demo=1')) {
+  document.addEventListener('DOMContentLoaded', function() {
+    var auth = document.getElementById('auth-screen');
+    var app = document.getElementById('app-screen');
+    if (auth) auth.classList.add('hidden');
+    if (app) app.classList.remove('hidden');
+  });
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>FasoConnect — Messagerie Africaine Futuriste</title>
+
+  <!-- PWA & Mobile Meta Tags -->
+  <meta name="theme-color" content="#00F5D4" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="FasoConnect" />
+  <meta name="description" content="Application de communication moderne, futuriste et haut de gamme avec une identité africaine." />
+
+  <!-- Icône FasoConnect (SVG inline) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%23050B18'/%3E%3Cpath d='M256 72 L404 158 L404 354 L256 440 L108 354 L108 158 Z' fill='none' stroke='%2300F5D4' stroke-width='24' stroke-linejoin='round'/%3E%3Cpath d='M184 180 H336 V228 H236 V264 H312 V312 H236 V368 H184 Z' fill='%2300F5D4'/%3E%3Ccircle cx='348' cy='164' r='18' fill='%2314B8A6'/%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%23050B18'/%3E%3Cpath d='M256 72 L404 158 L404 354 L256 440 L108 354 L108 158 Z' fill='none' stroke='%2300F5D4' stroke-width='24' stroke-linejoin='round'/%3E%3Cpath d='M184 180 H336 V228 H236 V264 H312 V312 H236 V368 H184 Z' fill='%2300F5D4'/%3E%3Ccircle cx='348' cy='164' r='18' fill='%2314B8A6'/%3E%3C/svg%3E" />
+
+  <!-- Manifeste PWA intégré -->
+  <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22FasoConnect%22%2C%22short_name%22%3A%22FasoConnect%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22orientation%22%3A%22portrait%22%2C%22background_color%22%3A%22%23050B18%22%2C%22theme_color%22%3A%22%2300F5D4%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%2520xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%2520viewBox%3D'0%25200%2520512%2520512'%253E%253Crect%2520width%3D'512'%2520height%3D'512'%2520rx%3D'112'%2520fill%3D'%2523050B18'%2F%253E%253Cpath%2520d%3D'M256%252072%2520L404%2520158%2520L404%2520354%2520L256%2520440%2520L108%2520354%2520L108%2520158%2520Z'%2520fill%3D'none'%2520stroke%3D'%252300F5D4'%2520stroke-width%3D'24'%2520stroke-linejoin%3D'round'%2F%253E%253Cpath%2520d%3D'M184%2520180%2520H336%2520V228%2520H236%2520V264%2520H312%2520V312%2520H236%2520V368%2520H184%2520Z'%2520fill%3D'%252300F5D4'%2F%253E%253Ccircle%2520cx%3D'348'%2520cy%3D'164'%2520r%3D'18'%2520fill%3D'%252314B8A6'%2F%253E%253C%2Fsvg%253E%22%2C%22sizes%22%3A%22any%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%2C%22purpose%22%3A%22any%20maskable%22%7D%5D%7D" />
+
+  <style>
+    :root {
+      --bg-deep: #050B18;
+      --bg-panel: #0A1128;
+      --bg-card: #101A38;
+      --bg-hover: #16244D;
+      --accent: #00F5D4;
+      --accent-2: #14B8A6;
+      --accent-glow: rgba(0, 245, 212, 0.25);
+      --text-main: #F1F5F9;
+      --text-muted: #94A3B8;
+      --danger: #EF4444;
+      --border: rgba(0, 245, 212, 0.14);
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-deep);
+      color: var(--text-main);
+      height: 100dvh;
+      overflow: hidden;
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(0, 245, 212, 0.06), transparent 40%),
+        radial-gradient(circle at 85% 85%, rgba(20, 184, 166, 0.06), transparent 40%),
+        linear-gradient(135deg, rgba(255,255,255,0.015) 25%, transparent 25%),
+        linear-gradient(225deg, rgba(255,255,255,0.015) 25%, transparent 25%);
+      background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+    }
+
+    .hidden { display: none !important; }
+    button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+    input, textarea { font-family: inherit; color: var(--text-main); background: var(--bg-deep); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; outline: none; width: 100%; }
+    input:focus, textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-glow); }
+
+    /* LOGO */
+    .logo-mark { width: 42px; height: 42px; flex-shrink: 0; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.2rem; letter-spacing: 0.4px; }
+    .brand span { color: var(--accent); }
+
+    /* AUTH SCREEN */
+    #auth-screen {
+      height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      overflow-y: auto;
+    }
+    .auth-card {
+      width: 100%;
+      max-width: 420px;
+      background: rgba(10, 17, 40, 0.92);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 28px 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6), 0 0 40px rgba(0, 245, 212, 0.08);
+      backdrop-filter: blur(12px);
+    }
+    .auth-subtitle { color: var(--text-muted); font-size: 0.9rem; margin: 6px 0 22px; }
+    .form-group { margin-bottom: 14px; }
+    .form-group label { display: block; font-size: 0.8rem; color: var(--text-muted); margin-bottom: 6px; }
+    .btn-primary {
+      width: 100%;
+      padding: 13px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #050B18;
+      font-weight: 700;
+      font-size: 0.95rem;
+      transition: transform 0.15s, box-shadow 0.2s;
+      box-shadow: 0 8px 24px rgba(0, 245, 212, 0.25);
+    }
+    .btn-primary:active { transform: scale(0.98); }
+    .btn-outline {
+      width: 100%;
+      margin-top: 10px;
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+    .btn-outline:hover { background: rgba(0, 245, 212, 0.08); }
+    .avatar-picker { display: flex; gap: 10px; margin-top: 6px; }
+    .avatar-opt {
+      width: 44px; height: 44px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.3rem; background: var(--bg-card); border: 2px solid transparent;
+    }
+    .avatar-opt.selected { border-color: var(--accent); box-shadow: 0 0 12px var(--accent-glow); }
+
+    /* MAIN APP LAYOUT */
+    #app-screen { display: flex; height: 100dvh; width: 100%; }
+
+    /* SIDEBAR */
+    .sidebar {
+      width: 340px;
+      max-width: 100%;
+      background: var(--bg-panel);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      flex-shrink: 0;
+    }
+    .sidebar-header {
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+    }
+    .icon-btn {
+      width: 38px; height: 38px; border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      background: var(--bg-card); color: var(--text-main);
+      position: relative; transition: background 0.15s;
+    }
+    .icon-btn:hover { background: var(--bg-hover); color: var(--accent); }
+    .badge {
+      position: absolute; top: 4px; right: 4px;
+      width: 9px; height: 9px; border-radius: 50%;
+      background: var(--accent); box-shadow: 0 0 8px var(--accent);
+    }
+
+    .search-box { padding: 12px 16px; }
+    .search-box input { border-radius: 20px; padding: 10px 14px; font-size: 0.9rem; }
+
+    /* TABS */
+    .tabs {
+      display: flex;
+      padding: 0 12px 10px;
+      gap: 6px;
+      border-bottom: 1px solid var(--border);
+    }
+    .tab-btn {
+      flex: 1; padding: 8px 6px; border-radius: 10px;
+      font-size: 0.8rem; font-weight: 600; color: var(--text-muted);
+    }
+    .tab-btn.active { background: rgba(0, 245, 212, 0.14); color: var(--accent); }
+
+    .list-area { flex: 1; overflow-y: auto; padding: 8px; }
+    .chat-item {
+      display: flex; align-items: center; gap: 12px;
+      padding: 12px; border-radius: 14px; cursor: pointer;
+      transition: background 0.15s; margin-bottom: 4px;
+    }
+    .chat-item:hover, .chat-item.active { background: var(--bg-card); }
+    .chat-item.active { border: 1px solid var(--border); }
+    .avatar {
+      width: 46px; height: 46px; border-radius: 50%;
+      background: linear-gradient(135deg, #16244D, #0F3443);
+      border: 1.5px solid var(--accent-2);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.3rem; flex-shrink: 0; position: relative;
+    }
+    .status-dot {
+      position: absolute; bottom: 1px; right: 1px;
+      width: 11px; height: 11px; border-radius: 50%;
+      background: var(--accent); border: 2px solid var(--bg-panel);
+    }
+    .chat-meta { flex: 1; min-width: 0; }
+    .chat-name { font-weight: 600; font-size: 0.95rem; display: flex; justify-content: space-between; }
+    .chat-time { font-size: 0.72rem; color: var(--text-muted); font-weight: 400; }
+    .chat-preview { font-size: 0.82rem; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 3px; }
+
+    /* STATUS STRIP */
+    .status-card {
+      display: flex; align-items: center; gap: 12px;
+      padding: 12px; border-radius: 14px; background: var(--bg-card);
+      margin-bottom: 8px; cursor: pointer; border: 1px solid transparent;
+    }
+    .status-card:hover { border-color: var(--accent); }
+    .status-ring { padding: 2px; border-radius: 50%; border: 2px solid var(--accent); }
+
+    /* CHAT PANEL */
+    .chat-panel {
+      flex: 1; display: flex; flex-direction: column;
+      height: 100%; background: var(--bg-deep); position: relative;
+    }
+    .chat-header {
+      padding: 14px 18px;
+      background: rgba(10, 17, 40, 0.9);
+      border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+      backdrop-filter: blur(10px);
+    }
+    .chat-header-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .back-btn { display: none; }
+    .header-actions { display: flex; gap: 8px; }
+
+    .messages-area {
+      flex: 1; overflow-y: auto; padding: 18px;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .msg {
+      max-width: 78%; padding: 11px 14px; border-radius: 16px;
+      font-size: 0.92rem; line-height: 1.45; position: relative;
+      word-wrap: break-word;
+    }
+    .msg.in {
+      align-self: flex-start;
+      background: var(--bg-card);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-bottom-left-radius: 4px;
+    }
+    .msg.out {
+      align-self: flex-end;
+      background: linear-gradient(135deg, #0D3B4C, #0B5563);
+      border: 1px solid rgba(0, 245, 212, 0.35);
+      border-bottom-right-radius: 4px;
+    }
+    .msg-time { display: block; font-size: 0.68rem; color: var(--text-muted); margin-top: 5px; text-align: right; }
+    .msg img, .msg video { max-width: 100%; border-radius: 10px; margin-top: 6px; display: block; }
+    .msg audio { width: 220px; max-width: 100%; margin-top: 6px; height: 34px; }
+    .doc-box {
+      display: flex; align-items: center; gap: 10px;
+      background: rgba(0,0,0,0.25); padding: 10px; border-radius: 10px; margin-top: 6px;
+      font-size: 0.85rem;
+    }
+
+    /* COMPOSER */
+    .composer {
+      padding: 12px 14px;
+      background: var(--bg-panel);
+      border-top: 1px solid var(--border);
+      display: flex; align-items: center; gap: 8px;
+    }
+    .composer input[type="text"] { border-radius: 22px; padding: 11px 16px; flex: 1; }
+    .send-btn {
+      width: 42px; height: 42px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #050B18; display: flex; align-items: center; justify-content: center;
+      font-weight: 700; flex-shrink: 0;
+    }
+    .rec-active { background: var(--danger) !important; color: #fff !important; animation: pulse 1.2s infinite; }
+    @keyframes pulse { 0%,100% { box-shadow: 0 0 0 0 rgba(239,68,68,0.6); } 50% { box-shadow: 0 0 0 8px rgba(239,68,68,0); } }
+
+    /* MODALS / OVERLAYS */
+    .overlay {
+      position: fixed; inset: 0; background: rgba(5, 11, 24, 0.92);
+      backdrop-filter: blur(10px); display: flex; align-items: center; justify-content: center;
+      z-index: 100; padding: 20px;
+    }
+    .modal-card {
+      width: 100%; max-width: 380px; background: var(--bg-panel);
+      border: 1px solid var(--border); border-radius: 22px; padding: 24px;
+      text-align: center;
+    }
+    .call-avatar {
+      width: 96px; height: 96px; border-radius: 50%; margin: 16px auto;
+      background: var(--bg-card); border: 3px solid var(--accent);
+      display: flex; align-items: center; justify-content: center; font-size: 2.8rem;
+      box-shadow: 0 0 30px var(--accent-glow);
+    }
+    .call-actions { display: flex; justify-content: center; gap: 16px; margin-top: 24px; }
+    .call-btn-end { width: 56px; height: 56px; border-radius: 50%; background: var(--danger); font-size: 1.4rem; }
+
+    /* TOAST */
+    #toast {
+      position: fixed; top: 18px; left: 50%; transform: translateX(-50%);
+      background: var(--bg-card); border: 1px solid var(--accent);
+      color: var(--text-main); padding: 10px 18px; border-radius: 20px;
+      font-size: 0.85rem; z-index: 200; box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    }
+
+    /* RESPONSIVE MOBILE */
+    @media (max-width: 768px) {
+      .sidebar { width: 100%; }
+      .chat-panel { display: none; width: 100%; }
+      #app-screen.chat-open .sidebar { display: none; }
+      #app-screen.chat-open .chat-panel { display: flex; }
+      .back-btn { display: flex; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NOTIFICATION TOAST -->
+  <div id="toast" class="hidden"></div>
+
+  <!-- ÉCRAN D'AUTHENTIFICATION -->
+  <section id="auth-screen">
+    <div class="auth-card">
+      <div class="brand">
+        <svg class="logo-mark" viewBox="0 0 512 512">
+          <rect width="512" height="512" rx="112" fill="#050B18" stroke="#00F5D4" stroke-width="18"/>
+          <path d="M256 72 L404 158 L404 354 L256 440 L108 354 L108 158 Z" fill="none" stroke="#00F5D4" stroke-width="24" stroke-linejoin="round"/>
+          <path d="M184 180 H336 V228 H236 V264 H312 V312 H236 V368 H184 Z" fill="#00F5D4"/>
+          <circle cx="348" cy="164" r="18" fill="#14B8A6"/>
+        </svg>
+        <div>Faso<span>Connect</span></div>
+      </div>
+      <p class="auth-subtitle">Messagerie sécurisée & futuriste, fièrement inspirée du Burkina Faso.</p>
+
+      <div class="form-group">
+        <label>Nom complet</label>
+        <input id="auth-name" type="text" placeholder="Ex : Évrard Zabré" />
+      </div>
+      <div class="form-group">
+        <label>Numéro de téléphone (+226)</label>
+        <input id="auth-phone" type="tel" placeholder="+226 70 00 00 00" />
+      </div>
+      <div class="form-group">
+        <label>Choisir un avatar</label>
+        <div class="avatar-picker" id="avatar-picker">
+          <button type="button" class="avatar-opt selected" data-av="👨🏾">👨🏾</button>
+          <button type="button" class="avatar-opt" data-av="👩🏾">👩🏾</button>
+          <button type="button" class="avatar-opt" data-av="🦁">🦁</button>
+          <button type="button" class="avatar-opt" data-av="🌍">🌍</button>
+          <button type="button" class="avatar-opt" data-av="⚡">⚡</button>
+        </div>
+      </div>
+      <button class="btn-primary" id="btn-login">Se connecter / S'inscrire</button>
+      <button class="btn-outline" id="btn-demo">Accès rapide démo</button>
+    </div>
+  </section>
+
+  <!-- APPLICATION PRINCIPALE -->
+  <section id="app-screen" class="hidden">
+    <!-- BARRE LATÉRALE -->
+    <aside class="sidebar">
+      <header class="sidebar-header">
+        <div class="brand">
+          <svg class="logo-mark" style="width:32px;height:32px;" viewBox="0 0 512 512">
+            <rect width="512" height="512" rx="112" fill="#050B18" stroke="#00F5D4" stroke-width="20"/>
+            <path d="M184 180 H336 V228 H236 V264 H312 V312 H236 V368 H184 Z" fill="#00F5D4"/>
+          </svg>
+          <div>Faso<span>Connect</span></div>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button class="icon-btn" id="btn-new-group" title="Nouveau groupe">👥</button>
+          <button class="icon-btn" id="btn-profile" title="Mon profil">
+            <span id="my-av-mini">👨🏾</span>
+          </button>
+        </div>
+      </header>
+
+      <div class="search-box">
+        <input id="search-input" type="text" placeholder="Rechercher un contact ou un groupe..." />
+      </div>
+
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="chats">Discussions</button>
+        <button class="tab-btn" data-tab="status">Statuts</button>
+        <button class="tab-btn" data-tab="notifs">Alertes</button>
+      </div>
+
+      <div class="list-area" id="sidebar-list"></div>
+    </aside>
+
+    <!-- PANNEAU DE DISCUSSION -->
+    <main class="chat-panel">
+      <header class="chat-header">
+        <div class="chat-header-left">
+          <button class="icon-btn back-btn" id="btn-back">←</button>
+          <div class="avatar" id="active-av">💬</div>
+          <div>
+            <div style="font-weight:700;font-size:0.98rem;" id="active-name">Sélectionnez une discussion</div>
+            <div style="font-size:0.75rem;color:var(--accent);" id="active-sub">En ligne</div>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button class="icon-btn" id="btn-call-audio" title="Appel audio">📞</button>
+          <button class="icon-btn" id="btn-call-video" title="Appel vidéo">🎥</button>
+        </div>
+      </header>
+
+      <div class="messages-area" id="messages-area"></div>
+
+      <form class="composer" id="msg-form">
+        <input type="file" id="file-input" class="hidden" accept="image/*,video/*,.pdf,.doc,.docx,.txt" />
+        <button type="button" class="icon-btn" id="btn-attach" title="Joindre photo, vidéo ou document">📎</button>
+        <button type="button" class="icon-btn" id="btn-voice" title="Message vocal">🎤</button>
+        <input id="msg-input" type="text" placeholder="Écrire un message..." autocomplete="off" />
+        <button type="submit" class="send-btn" title="Envoyer">➤</button>
+      </form>
+    </main>
+  </section>
+
+  <!-- MODAL APPEL AUDIO/VIDÉO -->
+  <div id="call-modal" class="overlay hidden">
+    <div class="modal-card">
+      <div style="font-size:0.85rem;color:var(--accent);text-transform:uppercase;letter-spacing:1px;" id="call-type">Appel audio</div>
+      <div class="call-avatar" id="call-av">👤</div>
+      <h3 id="call-name">Contact</h3>
+      <p style="color:var(--text-muted);font-size:0.88rem;margin-top:6px;" id="call-timer">Connexion en cours...</p>
+      <div class="call-actions">
+        <button class="call-btn-end" id="btn-end-call" title="Raccrocher">📵</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL PROFIL -->
+  <div id="profile-modal" class="overlay hidden">
+    <div class="modal-card">
+      <h3>Mon Profil</h3>
+      <div class="call-avatar" id="prof-av">👨🏾</div>
+      <p style="font-weight:700;font-size:1.1rem;" id="prof-name"></p>
+      <p style="color:var(--accent);font-size:0.9rem;margin-bottom:16px;" id="prof-phone"></p>
+      <button class="btn-outline" id="btn-close-prof">Fermer</button>
+      <button class="btn-outline" style="color:var(--danger);border-color:rgba(239,68,68,0.3);" id="btn-logout">Déconnexion</button>
+    </div>
+  </div>
+
+  <script>
+    // Enregistrement du Service Worker intégré (mode PWA hors ligne de base)
+    if ('serviceWorker' in navigator) {
+      const swCode = `
+        const CACHE = 'fasoconnect-pwa-v1';
+        self.addEventListener('install', e => {
+          e.waitUntil(caches.open(CACHE).then(c =

@@ -162,7 +162,6 @@ function reponseIA(msg){
  if(/^[0-9+\-*/(). ]+$/.test(calc)&&/[+\-*/]/.test(calc)){try{return '🧮 '+calc+' = '+eval(calc);}catch(e){}}
  if(m.endsWith('?')) return 'Bonne question 🤔 Je n\'ai pas encore la réponse exacte à ça, mais je grandis chaque jour grâce à Évrard. Essaie de me demander : la capitale, une traduction en Mooré, un calcul, un message d\'amour ou une blague, et je te réponds direct.';
  return 'Je t\'écoute '+myName+' 👂 Dis-m\'en un peu plus. Tu veux que je t\'aide à écrire un message, traduire, calculer, ou juste discuter ?';
-}(nom,tel){
  myName=nom;myPhone=cleanPhone(tel);
  document.getElementById('auth-screen').classList.add('hidden');document.getElementById('app-screen').classList.remove('hidden');
  document.getElementById('prof-name').textContent=nom;document.getElementById('prof-phone').textContent=tel;

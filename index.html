@@ -151,5 +151,8 @@ document.querySelectorAll('.avatar-opt').forEach(function(b){
 });
 document.getElementById('msg-input').addEventListener('keypress', function(e){ if(e.key==='Enter') sendMsg(); });
 </script>
+  <script>
+if('serviceWorker' in navigator){ navigator.serviceWorker.register('sw.js'); }
+  </script>
 </body>
 </html>

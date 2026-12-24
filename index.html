@@ -137,8 +137,32 @@ document.getElementById('profile-file').onchange=function(e){
 };
 function publierStatut(){var t=document.getElementById('status-text').value.trim();if(!t)return;db.collection("status").add({name:myName,photo:myPhoto,text:t,time:Date.now()});document.getElementById('status-text').value='';alert('⭕ Statut publié');}
 function ecouterStatuts(){db.collection("status").limit(50).onSnapshot(function(s){var box=document.getElementById('status-list');box.innerHTML='';var a=[];s.forEach(function(d){a.push(d.data());});a.sort(function(x,y){return y.time-x.time;});a.forEach(function(st){var d=document.createElement('div');d.style.cssText='background:#151E32;padding:15px;border-radius:15px;margin-bottom:10px';d.innerHTML=photoHtml(st.photo,35)+' <b>'+st.name+'</b><br>'+st.text;box.appendChild(d);});});}
-function reponseIA(m){m=m.toLowerCase();if(m.includes('bonjour'))return 'Bonjour '+myName+' ! 👋 FasoAI 🤖';if(m.includes('moor'))return '🇧🇫 Ne y beogo = Bonjour, Barka = Merci';return '🤖 J\'ai compris : '+m;}
-function entrer(nom,tel){
+function reponseIA(msg){
+ var m=msg.toLowerCase().trim();
+ var blagues=['😂 Pourquoi le poulet burkinabè traverse la route ? Pour manger du tô de l\'autre côté !','😂 Que dit un poisson au Burkina ? Je suis dans l\'eau... pardon, dans le barrage !','😂 Pourquoi les Burkinabè aiment le soleil ? Parce qu\'on est le pays des Hommes intègres, on brille !'];
+ if(m==='bonjour'||m==='salut'||m==='bonsoir'||m.includes('bonjour')&&m.length<20) return 'Bonjour '+myName+' ! 👋 Content de te voir. Tu veux discuter, traduire en Mooré, écrire un message, ou tu as une question pour moi ?';
+ if(m.includes('comment tu vas')||m.includes('ça va')||m.includes('ca va')||m.includes('laafi')) return 'Je vais très bien, merci ! 😊 Et toi '+myName+', ta journée se passe comment ?';
+ if(m.includes('ton nom')||m.includes('qui es-tu')||m.includes('qui es tu')) return 'Je suis FasoAI 🤖, l\'assistant de FasoConnect, créé au Burkina Faso 🇧🇫 par Évrard. Je suis là pour t\'aider chaque jour.';
+ if(m.includes('qui t\'a créé')||m.includes('qui ta cree')||m.includes('ton créateur')) return 'C\'est Évrard Zabré qui m\'a créé, avec FasoConnect. Un jeune Burkinabè qui veut créer le WhatsApp africain ! 🇧🇫🔥';
+ if(m.includes('capitale')&&m.includes('burkina')) return 'La capitale du Burkina Faso, c\'est Ouagadougou 🇧🇫';
+ if(m.includes('président')&&m.includes('burkina')) return 'Le président du Burkina Faso, c\'est le Capitaine Ibrahim Traoré.';
+ if(m.includes('mooré')||m.includes('moore')||m.includes('traduis')) return '🇧🇫 En Mooré :\nBonjour = Ne y beogo\nMerci = Barka\nComment vas-tu ? = Yaa laafi ?\nJe vais bien = Laafi bala\nAu revoir = Wend na kô-d laafi\nJe t\'aime = Mam nong fo\nDonne-moi un mot, je te le traduis.';
+ if(m.includes('merci')) return 'Barka ! 🙏 Avec grand plaisir '+myName+'. Tu as besoin d\'autre chose ?';
+ if(m.includes('blague')||m.includes('rire')) return blagues[Math.floor(Math.random()*blagues.length)];
+ if(m.includes('heure')) return '🕐 Il est '+new Date().toLocaleTimeString('fr-FR')+' à Ouagadougou.';
+ if(m.includes('date')||m.includes('quel jour')) return '📅 Nous sommes le '+new Date().toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+ if(m.includes('amour')||m.includes('je t\'aime')||m.includes('copine')||m.includes('natacha')) return '❤️ Voici un beau message d\'amour à envoyer :\n"Depuis que tu es dans ma vie, mon cœur est en paix. Tu es mon soleil, ma joie. Je t\'aime aujourd\'hui, demain et toujours."\nTu veux que je le rende plus court ou plus romantique ?';
+ if(m.includes('excuse')||m.includes('pardon')) return '🙏 Message d\'excuse :\n"Pardon pour ce qui s\'est passé. Ce n\'était pas mon intention de te blesser. Tu comptes beaucoup pour moi, pardonne-moi s\'il te plaît."';
+ if(m.includes('travail')||m.includes('emploi')||m.includes('argent')||m.includes('business')) return '💼 Pour gagner de l\'argent, commence petit : vends un service que les gens cherchent autour de toi, utilise FasoConnect pour trouver des clients, et sois régulier chaque jour. Tu veux une idée de business avec peu d\'argent au Burkina ?';
+ if(m.includes('école')||m.includes('ecole')||m.includes('devoir')||m.includes('exercice')) return '📚 Je peux t\'aider pour l\'école. Écris-moi l\'exercice ou la question exacte, par exemple : "combien font 25 + 37 ?"';
+ if(m.includes('fatigué')||m.includes('triste')||m.includes('difficile')||m.includes('problème')) return '💪 Courage '+myName+'. Les grands hommes du Burkina ont aussi traversé des moments difficiles. Repose-toi, prie, et avance un petit pas aujourd\'hui. Je suis avec toi. Qu\'est-ce qui te fatigue le plus ?';
+ if(m.includes('dieu')||m.includes('prière')||m.includes('priere')) return '🙏 Que Dieu te bénisse, te protège et ouvre tes portes. Wend na kô fo laafi. Amen.';
+ if(m.includes('au revoir')||m.includes('bye')) return 'Au revoir '+myName+' ! 👋 Wend na kô-d laafi. Reviens quand tu veux, je suis toujours là.';
+ var calc=m.replace('combien font','').replace('calcule','').replace('?','').trim();
+ if(/^[0-9+\-*/(). ]+$/.test(calc)&&/[+\-*/]/.test(calc)){try{return '🧮 '+calc+' = '+eval(calc);}catch(e){}}
+ if(m.endsWith('?')) return 'Bonne question 🤔 Je n\'ai pas encore la réponse exacte à ça, mais je grandis chaque jour grâce à Évrard. Essaie de me demander : la capitale, une traduction en Mooré, un calcul, un message d\'amour ou une blague, et je te réponds direct.';
+ return 'Je t\'écoute '+myName+' 👂 Dis-m\'en un peu plus. Tu veux que je t\'aide à écrire un message, traduire, calculer, ou juste discuter ?';
+}(nom,tel){
  myName=nom;myPhone=cleanPhone(tel);
  document.getElementById('auth-screen').classList.add('hidden');document.getElementById('app-screen').classList.remove('hidden');
  document.getElementById('prof-name').textContent=nom;document.getElementById('prof-phone').textContent=tel;

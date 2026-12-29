@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FasoConnect</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#00a884">
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<style>
+*{box-sizing:border-box;font-family:Arial,sans-serif}
+body{margin:0;background:#0B1220;color:white}
+.hidden{display:none!important}
+.auth{max-width:420px;margin:auto;padding:30px 20px;text-align:center}
+.logo{font-size:60px} h1 span{color:#00F5D4}
+.card{background:#151E32;padding:20px;border-radius:20px;text-align:left}
+label{color:#aaa;font-size:13px}
+input{width:100%;padding:14px;border-radius:12px;border:none;margin:8px 0 15px;color:#111!important;background:white!important;font-size:16px}
+.btn{width:100%;padding:15px;border:none;border-radius:12px;background:#00F5D4;color:#111;font-weight:bold;font-size:16px;cursor:pointer;margin-top:10px}
+.btn2{width:100%;padding:14px;border:1px solid #00F5D4;border-radius:12px;background:transparent;color:#00F5D4;cursor:pointer;margin-top:10px}
+.app{max-width:700px;margin:auto;padding:15px}
+.header{display:flex;justify-content:space-between;align-items:center;background:#151E32;padding:15px;border-radius:15px}
+.online{color:#00F5D4;font-size:12px}
+.chat{display:flex;gap:12px;align-items:center;background:#151E32;padding:14px;border-radius:15px;margin-bottom:10px;cursor:pointer}
+.msg-area{background:#151E32;padding:15px;border-radius:15px;margin-top:15px}
+#messages{max-height:420px;overflow-y:auto}
+.msg{background:#24304d;padding:12px;border-radius:15px;margin:10px 0;max-width:85%;word-wrap:break-word}
+.msg.me{background:#00a884;margin-left:auto}
+.input-row{display:flex;gap:8px;align-items:center}
+.input-row input{flex:1;margin:0}
+.send{background:#00F5D4;border:none;padding:13px 15px;border-radius:12px;cursor:pointer;font-weight:bold}
+.wa-bar{display:flex;gap:8px;align-items:flex-end;margin-top:10px}
+.wa-box{flex:1;display:flex;align-items:flex-end;background:white;border-radius:30px;padding:4px 8px}
+.wa-box textarea{flex:1;border:none!important;margin:0!important;padding:10px 5px!important;background:transparent!important;outline:none;resize:none;max-height:120px;overflow-y:auto;font-size:16px;color:#111}
+.wa-icon{background:none;border:none;font-size:22px;cursor:pointer;padding:5px}
+.wa-mic{width:52px;height:52px;border-radius:50%;background:#00a884;color:white;border:none;font-size:24px;cursor:pointer;flex-shrink:0;touch-action:none;user-select:none;-webkit-user-select:none}
+#emoji-box{display:none;background:#24304d;padding:10px;border-radius:15px;font-size:26px;margin-top:8px}
+#emoji-box span{cursor:pointer;margin:4px}
+#attach-box{display:none;background:#24304d;padding:15px;border-radius:15px;margin-top:8px;text-align:center}
+#attach-box button{background:#151E32;color:white;border:none;padding:12px;border-radius:12px;margin:5px;cursor:pointer}
+#audio-preview{display:none;background:#24304d;padding:12px;border-radius:15px;margin-top:8px;text-align:center}
+#call-box{display:none;position:fixed;inset:0;background:#000;z-index:999;text-align:center;padding:20px}
+#call-box video{width:45%;border-radius:15px;background:#222;margin:5px}
+</style>
+</head>
+<body>
+<div id="auth-screen" class="auth">
+<div class="logo">💬</div><h1>Faso<span>Connect</span></h1>
+<p>Messagerie + IA + Appels + Vocal + Statuts</p>
+<div class="card">
+<label>Nom complet</label><input id="auth-name" placeholder="Ex: Évrard Zabré">
+<label>Numéro de téléphone</label><input id="auth-phone" placeholder="+226 70 00 00 00">
+<button class="btn" id="btn-login">Se connecter →</button>
+<button class="btn2" id="btn-demo">Accès rapide démo</button>
+</div></div>
+<div id="app-screen" class="app hidden">
+<div class="header">
+<div style="display:flex;align-items:center;gap:10px"><span id="my-photo-head">👨🏾</span><div><b>💬 FasoConnect</b><br><span id="prof-name" style="color:#aaa;font-size:13px"></span> <span class="online">● en ligne</span></div></div>
+<span id="prof-phone" style="color:#aaa;font-size:13px"></span>
+</div>
+<div id="section-discussions">
+<div style="background:#151E32;padding:15px;border-radius:15px;margin-top:15px">
+<h3>➕ Nouveau contact</h3>
+<div class="input-row"><input id="new-phone" placeholder="+226 76 00 00 00"><button class="send" onclick="ajouterContact()">Discuter</button></div>
+<button class="btn2" onclick="rechercheIA()">🔍 Recherche avec IA</button>
+</div>
+<h3>Mes contacts 👥</h3><div id="sidebar-list"></div>
+<div class="msg-area">
+<div style="display:flex;justify-content:space-between;align-items:center">
+<h3 id="chat-title">Groupe FasoConnect</h3>
+<div>
+<button class="wa-icon" onclick="demarrerAppel(false)">📞</button>
+<button class="wa-icon" onclick="demarrerAppel(true)">📹</button>
+<button class="wa-icon" onclick="supprimerConversation()">🗑️</button>
+</div></div>
+<div id="messages"></div>
+<div id="voice-info" style="color:red;text-align:center"></div>
+<div id="audio-preview">
+<p>🎤 Écoute ton vocal avant d'envoyer :</p>
+<audio id="preview-player" controls style="width:100%"></audio><br>
+<button class="send" onclick="envoyerVocalPreview()">➤ Envoyer</button>
+<button class="send" style="background:#ff4757;color:white" onclick="supprimerVocalPreview()">🗑️ Supprimer</button>
+</div>
+<div id="emoji-box">
+<span onclick="addEmoji('😊')">😊</span><span onclick="addEmoji('😂')">😂</span><span onclick="addEmoji('❤️')">❤️</span><span onclick="addEmoji('🙏')">🙏</span><span onclick="addEmoji('🔥')">🔥</span><span onclick="addEmoji('👍')">👍</span><span onclick="addEmoji('😢')">😢</span><span onclick="addEmoji('🇧🇫')">🇧🇫</span>
+</div>
+<div id="attach-box">
+<button onclick="choisirFichier('image/*')">🖼️ Image</button>
+<button onclick="choisirFichier('video/*')">🎥 Vidéo</button>
+<button onclick="choisirFichier('audio/*')">🎵 Musique</button>
+<button onclick="choisirFichier('*/*')">📄 Document</button>
+<button onclick="envoyerLocalisation()">📍 Localisation</button>
+</div>
+<div class="wa-bar">
+<div class="wa-box">
+<button class="wa-icon" onclick="toggleEmoji()">😊</button>
+<textarea id="msg-input" placeholder="Message" rows="1"></textarea>
+<button class="
+<script>
+var firebaseConfig={apiKey:"AIzaSyCLOv9sufQu10EG-w8Z--kSzBI0A_0dsTo",authDomain:"fasoconnet.firebaseapp.com",projectId:"fasoconnet",storageBucket:"fasoconnet.firebasestorage.app",messagingSenderId:"394475796323",appId:"1:394475796323:web:2f5ec4245df21a91050556"};
+firebase.initializeApp(firebaseConfig);var db=firebase.firestore();
+var myName="",myPhone="",myPhoto="",myBio="Salut, j'utilise FasoConnect !",currentChat="Groupe FasoConnect",unsub=null,recorder=null,chunks=[],recording=false,vocalPreviewData=null,pc=null,localStream=null,callUnsub=null;
+function cleanPhone(p){return (p||'').replace(/[^0-9]/g,'');}
+function photoHtml(p,s){return p?'<img src="'+p+'" style="width:'+s+'px;height:'+s+'px;border-radius:50%;object-fit:cover">':'<span style="font-size:'+s+'px">👨🏾</span>';}
+function showSection(s){['discussions','statuts','params'].forEach(function(x){document.getElementById('section-'+x).classList.add('hidden');});document.getElementById('section-'+s).classList.remove('hidden');if(s==='params'){document.getElementById('edit-name').value=myName;document.getElementById('edit-bio').value=myBio;}}
+function ouvrirIA(){showSection('discussions');openChat('FASOAI_'+myPhone,'FasoAI 🤖');}
+function deconnexion(){localStorage.removeItem('faso_user');location.reload();}
+function sauverUser(){db.collection("users").doc(myPhone).set({name:myName,phone:document.getElementById('prof-phone').textContent,photo:myPhoto,bio:myBio,lastSeen:Date.now()});}
+function sauverProfil(){myName=document.getElementById('edit-name').value.trim()||myName;myBio=document.getElementById('edit-bio').value.trim()||myBio;document.getElementById('prof-name').textContent=myName;document.getElementById('param-name').textContent=myName;document.getElementById('param-status').textContent=myBio;var s=JSON.parse(localStorage.getItem('faso_user')||'{}');s.nom=myName;localStorage.setItem('faso_user',JSON.stringify(s));sauverUser();alert('✅ Profil enregistré');}
+document.getElementById('profile-file').onchange=function(e){var f=e.target.files[0];if(!f)return;var img=new Image();img.onload=function(){var c=document.createElement('canvas');c.width=200;c.height=200;c.getContext('2d').drawImage(img,0,0,200,200);myPhoto=c.toDataURL('image/jpeg',0.7);document.getElementById('big-avatar').innerHTML=photoHtml(myPhoto,100);document.getElementById('my-photo-head').innerHTML=photoHtml(myPhoto,40);sauverUser();};img.src=URL.createObjectURL(f);};
+function publierStatut(){var t=document.getElementById('status-text').value.trim();if(!t)return;db.collection("status").add({name:myName,photo:myPhoto,text:t,time:Date.now()});document.getElementById('status-text').value='';}
+function ecouterStatuts(){db.collection("status").limit(50).onSnapshot(function(s){var box=document.getElementById('status-list');box.innerHTML='';var a=[];s.forEach(function(d){a.push(d.data());});a.sort(function(x,y){return y.time-x.time;});a.forEach(function(st){var d=document.createElement('div');d.style.cssText='background:#151E32;padding:15px;border-radius:15px;margin-bottom:10px';d.innerHTML=photoHtml(st.photo,35

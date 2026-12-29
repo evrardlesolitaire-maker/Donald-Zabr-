@@ -97,6 +97,48 @@ input{width:100%;padding:14px;border-radius:12px;border:none;margin:8px 0 15px;c
 <button class="wa-icon" onclick="toggleEmoji()">😊</button>
 <textarea id="msg-input" placeholder="Message" rows="1"></textarea>
 <button class="
+  <button class="wa-icon" onclick="choisirFichier('image/*,video/*')">📷</button>
+</div>
+<input type="file" id="file-input" style="display:none">
+<button class="wa-mic" id="btn-voice">🎤</button>
+</div>
+</div></div>
+<div id="section-statuts" class="hidden">
+<h3>⭕ Statuts</h3>
+<div style="background:#151E32;padding:15px;border-radius:15px">
+<input id="status-text" placeholder="Écris ton statut...">
+<button class="btn" onclick="publierStatut()">Publier mon statut</button>
+</div><div id="status-list" style="margin-top:15px"></div>
+</div>
+<div id="section-params" class="hidden">
+<h3>⚙️ Mon Profil</h3>
+<div style="background:#151E32;padding:20px;border-radius:15px;text-align:center">
+<div id="big-avatar" style="font-size:70px">👨🏾</div>
+<h2 id="param-name"></h2><p id="param-phone" style="color:#aaa"></p>
+<p id="param-status" style="color:#00F5D4"></p>
+<button class="btn" onclick="document.getElementById('profile-file').click()">📸 Ma photo de profil</button>
+<input type="file" id="profile-file" accept="image/*" style="display:none">
+</div>
+<div style="background:#151E32;padding:15px;border-radius:15px;margin-top:15px">
+<label>Changer mon nom</label><input id="edit-name">
+<label>Mon statut (bio)</label><input id="edit-bio">
+<button class="btn" onclick="sauverProfil()">💾 Enregistrer</button>
+<button class="btn2" onclick="deconnexion()" style="color:#ff6b6b">🚪 Déconnexion</button>
+</div></div>
+<div style="position:fixed;bottom:0;left:0;right:0;background:#151E32;display:flex;justify-content:space-around;padding:12px;z-index:99">
+<button onclick="showSection('discussions')" style="background:none;border:none;color:white">💬<br>Discussions</button>
+<button onclick="showSection('statuts')" style="background:none;border:none;color:white">⭕<br>Statuts</button>
+<button onclick="ouvrirIA()" style="background:none;border:none;color:white">🤖<br>IA</button>
+<button onclick="showSection('params')" style="background:none;border:none;color:white">⚙️<br>Profil</button>
+</div><div style="height:90px"></div>
+</div>
+<div id="call-box">
+<h2 id="call-title">Appel...</h2>
+<video id="local-video" autoplay muted playsinline></video>
+<video id="remote-video" autoplay playsinline></video><br><br>
+<button class="send" style="background:#00a884;color:white" onclick="repondreAppel()">📞 Répondre</button>
+<button class="send" style="background:red;color:white" onclick="raccrocher()">❌ Raccrocher</button>
+</div>
 <script>
 var firebaseConfig={apiKey:"AIzaSyCLOv9sufQu10EG-w8Z--kSzBI0A_0dsTo",authDomain:"fasoconnet.firebaseapp.com",projectId:"fasoconnet",storageBucket:"fasoconnet.firebasestorage.app",messagingSenderId:"394475796323",appId:"1:394475796323:web:2f5ec4245df21a91050556"};
 firebase.initializeApp(firebaseConfig);var db=firebase.firestore();
